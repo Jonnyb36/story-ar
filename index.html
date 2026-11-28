@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story creature</title>
+<script type="module" src="model-viewer.min.js"></script>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: linear-gradient(#bfe9ff, #eafbe6);
+    color: #1d3b2a;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center;
+  }
+  h1 { font-size: 1.5rem; margin: 1rem 1rem 0; }
+  p { margin: .4rem 1rem 0; font-size: 1rem; }
+  model-viewer { width: 100%; flex: 1; min-height: 300px; }
+  .ar-btn {
+    position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
+    font: inherit; font-size: 1.2rem; font-weight: 700;
+    padding: .9rem 1.4rem; border: 0; border-radius: 999px;
+    background: #ff8a1f; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.25);
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <h1>A creature from the story!</h1>
+  <p>Spin it with your finger. On a phone, tap the orange button to put it in your room.</p>
+
+  <!-- To change the creature, replace creature.glb with another .glb file of the same name. -->
+  <model-viewer
+    src="creature.glb"
+    alt="A small friendly green dragon"
+    ar
+    ar-modes="webxr scene-viewer quick-look"
+    camera-controls
+    auto-rotate
+    shadow-intensity="1"
+    touch-action="pan-y">
+    <button slot="ar-button" class="ar-btn">See it in your room</button>
+  </model-viewer>
+</body>
+</html>
